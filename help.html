@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ViewTrace help</title>
+<style>
+body{margin:0;background:#fff;color:#182034;font:17px/1.6 "Segoe UI",system-ui,-apple-system,sans-serif}
+main{max-width:680px;margin:0 auto;padding:48px 20px 72px}
+h1{font-size:32px;line-height:1.2;margin:0 0 4px}
+h2{font-size:20px;margin:32px 0 6px}
+p{margin:0 0 12px}
+.date{color:#5a6276}
+a{color:#5b2fd6}
+h3{font-size:17px;margin:20px 0 4px}
+ul,ol{margin:0 0 12px;padding-left:24px}
+li{margin:0 0 6px}
+</style>
+</head>
+<body>
+<main>
+<h1>ViewTrace help</h1>
+<p>ViewTrace turns the view you have open into a drafting view made of Revit’s own elements. This page explains how to use it, what happens to each part of the drawing and what to check afterwards.</p>
+<h2>Revit versions</h2>
+<p>ViewTrace works with Revit 2024 to 2027.</p>
+<p>In Revit 2024, radius, diameter and arc length dimensions are left out, because that version doesn’t let a plugin create them. The summary says so. Revit 2025 and newer draw them.</p>
+<h2>Convert a view</h2>
+<ol>
+<li>Open a floor plan, ceiling plan, area plan, structural plan, section, elevation or callout.</li>
+<li>Set its Visual Style to Hidden Line or Wireframe.</li>
+<li>Click Add-Ins &gt; ViewTrace &gt; To Drafting View.</li>
+<li>Wait for it to finish. You can’t use Revit meanwhile, but you can press Cancel. Your project then stays as it was.</li>
+<li>The new view opens, with a summary of what was drawn and what is missing. Click Show details for the full list.</li>
+<li>Compare the result with the original.</li>
+</ol>
+<p>The new view has the name of the original with “- Drafting” added, and the same scale. To remove it and everything that came with it, press Ctrl+Z once.</p>
+<h2>What happens to each part</h2>
+<ul>
+<li><strong>Lines</strong> become detail lines with their weight, colour and pattern.</li>
+<li><strong>Hatches and fills</strong> become filled regions.</li>
+<li><strong>Text notes and generic annotations</strong> are copied as they are.</li>
+<li><strong>Tags, room names, grid names and level names</strong> become plain text. They don’t change when the model changes.</li>
+<li><strong>Dimensions</strong>, including angles, are made new as real Revit dimensions. Radii, diameters and arc lengths need Revit 2025 or newer.</li>
+<li><strong>Spot elevations, coordinates and slopes</strong> become lines and text.</li>
+<li><strong>Section marks</strong> stay live where ViewTrace can match them, so their numbers stay up to date. The others are drawn as lines and text.</li>
+<li><strong>Elevation marks</strong> become plain lines and text. They don’t link to the elevation, and their numbers don’t update.</li>
+<li><strong>Callouts</strong> are drawn as lines and text.</li>
+</ul>
+<h2>How it works</h2>
+<p>ViewTrace makes a temporary copy of your view and exports it. It reads the exported linework, redraws it with Revit’s own elements, then deletes the copy and the export. Your original view isn’t changed.</p>
+<h2>Styles it adds</h2>
+<p>ViewTrace uses Revit’s built-in line styles, such as Thin Lines and Medium Lines, when weight, colour and pattern match exactly. It never picks your custom styles, even if they match. For everything else it adds its own line styles, hatch patterns and types, and uses them again the next time.</p>
+<p>Show details in the finished window lists everything that was added, by name.</p>
+<h2>Limitations</h2>
+<h3>Views</h3>
+<ul>
+<li>3D views can’t be converted yet. Orthographic 3D views are planned for a free update.</li>
+<li>Sheets, schedules, legends and drafting views can’t be converted.</li>
+<li>Shaded, Consistent Colors and Realistic views are refused.</li>
+<li>Views with more than 75,000 lines are refused.</li>
+<li>Only the open view is converted, one at a time.</li>
+<li>If your drafting views have a default view template, it is left off the new view. The summary names it.</li>
+</ul>
+<h3>Lines</h3>
+<ul>
+<li>Where lines overlap, only the thickest is drawn. It can look thicker, or have another colour or pattern, than in the original.</li>
+<li>Pipes and ducts can look broken where lines of a linked model lie on top of them.</li>
+<li>Lines shorter than about 0.8 mm at full size are left out, because Revit can’t draw them.</li>
+<li>Line colours can differ slightly. Hatches keep their exact colour.</li>
+<li>Dashed curves that aren’t circles can look solid.</li>
+<li>Gaps in section lines have to be added again by hand.</li>
+<li>Stair balusters can be missing or misplaced. The summary names the railing to check.</li>
+</ul>
+<h3>Hatches and fills</h3>
+<ul>
+<li>A hatch may start at a different point. Check tile and board layouts.</li>
+<li>Dot patterns and gradients are left out.</li>
+<li>See-through fills become a lighter solid colour.</li>
+<li>All fills lie behind all lines.</li>
+<li>Filled regions close to the crop edge can be left out.</li>
+</ul>
+<h3>Text and dimensions</h3>
+<ul>
+<li>Dimensions with typed-over text are left out. So are dimensions whose value would differ from the original.</li>
+<li>Some dimensions don’t follow if you move the lines later.</li>
+<li>Underlining in tags is lost.</li>
+<li>Symbols nested inside other families lose their text.</li>
+<li>Some grid names can show although the original hides them. The summary counts them.</li>
+</ul>
+<h3>Left out completely</h3>
+<ul>
+<li>Pictures</li>
+<li>Shadows</li>
+<li>View backgrounds, such as a sky or gradient</li>
+</ul>
+<p>The summary counts what ViewTrace knows is missing. Small differences can go unnoticed, so always compare the result with the original before you issue it.</p>
+<h2>If a view is refused or slow</h2>
+<ul>
+<li><strong>“Only Hidden Line and Wireframe views can be converted”:</strong> change the Visual Style. If a view template controls it, change it in the template. This changes every view that uses the template.</li>
+<li><strong>“This view has too many lines”:</strong> hide planting or linked models, or crop the view, then try again.</li>
+<li><strong>“This is a heavy view”:</strong> it may take several minutes. Press Continue or Cancel.</li>
+<li><strong>“This view could not be converted”:</strong> click Show details, copy the text and send it to the support address.</li>
+</ul>
+<p>In our tests most views took 10 seconds to 4 minutes, and the longest about 9.5 minutes.</p>
+<h2>Coming next</h2>
+<ul>
+<li><strong>3D views:</strong> convert orthographic 3D views. Perspective views have no scale, so they won’t be included.</li>
+<li><strong>Batch Convert:</strong> choose several views and convert them in one run.</li>
+</ul>
+<p>Both are planned as free updates.</p>
+<h2>Background</h2>
+<p>The idea comes from Freeze Drawing, a tool in Autodesk’s old Revit Extensions. ViewTrace is an attempt to recreate it. It isn’t made or endorsed by Autodesk.</p>
+<h2>Support</h2>
+<p>Write to <a href="mailto:viewtrace.support@gmail.com">viewtrace.support@gmail.com</a> with your Revit version and the text from Show details.</p>
+<p><a href="privacy.html">Privacy policy</a></p>
+</main>
+</body>
+</html>
